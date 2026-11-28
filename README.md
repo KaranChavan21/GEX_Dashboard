@@ -2,6 +2,8 @@
 
 DEMO LINK: http://gex.kctradings.com/
 
+> **Note:** this repository holds documentation only. The application code (~46K lines FastAPI backend, ~14K lines Next.js frontend) is kept private; ask me for a walkthrough.
+
 > Professional-grade Options Flow & Gamma Exposure Analysis Engine for Intraday Trading
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
@@ -27,7 +29,7 @@ DEMO LINK: http://gex.kctradings.com/
 
 ## 🎯 Overview
 
-A high-performance **real-time options analytics engine** that calculates **Gamma Exposure (GEX)**, **Delta Exposure (DEX)**, and **options flow** for intraday trading decisions. Built for professional traders who need **sub-second analysis** across multiple markets.
+A high-performance **real-time options analytics engine** that calculates **Gamma Exposure (GEX)**, **Delta Exposure (DEX)**, and **options flow** for intraday trading decisions. Built for intraday decisions across US and Indian markets.
 
 ### What is GEX?
 
@@ -57,8 +59,8 @@ This system processes real-time option chains, calculates Greeks using Black-Sch
 - **Cross-Market Analytics** - Normalized data models work across all markets
 
 ### ⚡ Performance Features
-- **Connection Pooling** - Shared HTTP clients reduce latency by 60%
-- **Intelligent Caching** - Redis/Memory cache for frequently accessed data
+- **Connection Pooling** - Shared HTTP clients across broker calls
+- **Response Caching** - In-process cache (5 s TTL) for frequently accessed data
 - **Async Architecture** - Non-blocking I/O for concurrent requests
 - **Optimized Calculations** - Vectorized operations for Greeks computation
 - **AI-Optimized Endpoints** - Condensed responses for LLM consumption
@@ -594,7 +596,7 @@ Use Case: High-frequency monitoring script checks every 30 seconds
 | **Response Time (Quick Levels)** | 50-100ms |
 | **Concurrent Requests** | 100+ (async architecture) |
 | **Uptime Target** | 99.9% |
-| **Data Freshness** | <1 second (broker dependent) |
+| **Data Freshness** | ~5 seconds (cache TTL; broker dependent) |
 
 ---
 
@@ -618,7 +620,7 @@ Building this project demonstrates expertise in:
 ### System Design
 - ✅ **Scalability** - Connection pooling, caching, async I/O
 - ✅ **Multi-Market Support** - Unified abstractions across brokers
-- ✅ **Performance Optimization** - Sub-second response times
+- ✅ **Performance Optimization** - Response caching, async I/O
 - ✅ **API Versioning** - Backward-compatible evolution
 
 ### DevOps & Operations
